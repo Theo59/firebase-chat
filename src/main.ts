@@ -1,7 +1,7 @@
 import { initializeApp } from 'firebase/app';
 import { environment } from '../environment';
 import { getDatabase, onValue, ref, set } from 'firebase/database';
-import { getAuth } from "firebase/auth";
+import { getAuth, GoogleAuthProvider } from "firebase/auth";
 
 interface Message {
     user: string;
@@ -17,6 +17,7 @@ initializeApp(firebaseConfig);
 
 const db = getDatabase();
 const auth = getAuth();
+const provider = new GoogleAuthProvider();
 
 let nickname: string = '';
 const listenMessageForm = () => {
